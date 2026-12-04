@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사다리타기 게임 · Ladder Game</title>
+    <meta name="description" content="참가자와 결과를 정하고 사다리를 타며 운명을 결정하는 미니 게임">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪜</text></svg>">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app">
+        <header class="hero">
+            <span class="hero-badge">FLASK · CANVAS · WEB AUDIO</span>
+            <h1>🪜 사다리타기</h1>
+            <p>인원과 결과를 정하고, 이름을 눌러 각자의 운명을 확인하세요.</p>
+        </header>
+
+        <main class="layout">
+            <!-- 설정 패널 -->
+            <section class="panel setup" aria-label="게임 설정">
+                <div class="panel-head">
+                    <div class="count-control">
+                        <span class="label">참여 인원</span>
+                        <div class="stepper">
+                            <button type="button" id="btnMinus" aria-label="인원 줄이기">−</button>
+                            <output id="playerCount" aria-live="polite">4</output>
+                            <button type="button" id="btnPlus" aria-label="인원 늘리기">+</button>
+                        </div>
+                    </div>
+
+                    <div class="toolbar">
+                        <button type="button" class="btn btn-ghost" id="btnPreset">🎲 예시 채우기</button>
+                        <button type="button" class="btn btn-ghost" id="btnShuffle">🔄 사다리 섞기</button>
+                        <button type="button" class="btn btn-sound" id="btnMute" aria-pressed="false">🔊 사운드</button>
+                    </div>
+                </div>
+
+                <div class="fields">
+                    <div class="field-group">
+                        <h2 class="field-title"><span>👤</span> 참가자 이름</h2>
+                        <div class="field-row" id="namesRow"></div>
+                    </div>
+                    <div class="field-group">
+                        <h2 class="field-title"><span>🎁</span> 결과 · 벌칙</h2>
+                        <div class="field-row" id="resultsRow"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 사다리 보드 -->
+            <section class="panel board" aria-label="사다리 게임 보드">
+                <div class="board-head">
+                    <p class="status" id="status" aria-live="polite">사다리를 준비하고 있어요…</p>
+                    <div class="toolbar">
+                        <button type="button" class="btn btn-ghost" id="btnReset">↩️ 다시</button>
+                        <button type="button" class="btn btn-primary" id="btnStartAll">🚀 전체 출발</button>
+                    </div>
+                </div>
+
+                <div class="board-scroll" id="boardScroll">
+                    <div class="board-track" id="track">
+                        <div class="players" id="playersRow"></div>
+                        <canvas id="ladderCanvas" aria-label="사다리 그림"></canvas>
+                        <div class="prizes" id="prizesRow"></div>
+                    </div>
+                </div>
+
+                <p class="hint">💡 위쪽 이름을 누르면 한 명씩, <strong>전체 출발</strong>을 누르면 모두 함께 내려갑니다.</p>
+            </section>
+        </main>
+    </div>
+
+    <!-- 최종 결과 팝업 -->
+    <div class="modal" id="resultModal" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button type="button" class="modal-close" id="modalClose" aria-label="닫기">&times;</button>
+
+            <img class="fanfare" src="{{ url_for('static', filename='images/fanfare.svg') }}" alt="축하 팡파레">
+
+            <h2 id="modalTitle">🎉 결과 발표! 🎉</h2>
+            <p class="modal-sub">모두의 운명이 결정되었습니다.</p>
+
+            <div class="result-list" id="resultList"></div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-ghost" id="btnCopy">📋 결과 복사</button>
+                <button type="button" class="btn btn-primary" id="btnAgain">🔄 다시 하기</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/sound.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/confetti.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/ladder.js') }}"></script>
+</body>
+</html>
