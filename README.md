@@ -3,6 +3,10 @@
 Flask + Canvas + Web Audio API로 만든 인터랙티브 사다리타기 게임입니다.
 참가 인원과 이름, 결과 항목을 직접 정하고 사다리를 타면 **팡파레 · 색종이 · 결과 팝업**이 함께 나옵니다.
 
+<p align="center">
+  <img src="assets/preview.jpg" alt="사다리타기 게임 미리보기" width="100%">
+</p>
+
 ### 🔗 바로 플레이
 
 - **웹 (GitHub Pages):** https://m1nseokshin.github.io/ladder-game/
@@ -61,6 +65,7 @@ leadergame/
 ├── index.html              # GitHub Pages용 정적 버전
 ├── requirements.txt
 ├── README.md
+├── assets/                 # README 미리보기 이미지
 ├── .vscode/launch.json     # F5 실행 설정
 ├── templates/
 │   └── index.html          # Flask 렌더링용 템플릿
